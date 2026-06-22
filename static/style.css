@@ -566,6 +566,24 @@ h1 span {
 .badge-insurance { background-color: #3d405b; }
 .badge-other { background-color: #94a3b8; }
 
+/* ── Nav icon buttons (dark mode, download) ─────────────────────────────── */
+.nav-icon-btn {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    background: transparent;
+    border: 1px solid var(--panel-border);
+    border-radius: 8px;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    flex-shrink: 0;
+}
+.nav-icon-btn:hover {
+    background: #f1f5f9;
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
 /* ── Language toggle ────────────────────────────────────────────────────── */
 #lang-toggle {
     display: flex;
@@ -953,12 +971,23 @@ h1 span {
     transform: scale(0.92) translateY(16px);
     opacity: 0;
     pointer-events: none;
-    transition: transform 0.25s cubic-bezier(0.4,0,0.2,1), opacity 0.25s ease;
+    transition: transform 0.25s cubic-bezier(0.4,0,0.2,1), opacity 0.25s ease,
+                width 0.3s cubic-bezier(0.4,0,0.2,1), height 0.3s cubic-bezier(0.4,0,0.2,1);
 }
 .chat-window.chat-open {
     transform: scale(1) translateY(0);
     opacity: 1;
     pointer-events: all;
+}
+.chat-window.chat-size-lg {
+    width: 500px;
+    height: 680px;
+}
+.chat-window.chat-size-xl {
+    width: 680px;
+    height: 820px;
+    bottom: 5.5rem;
+    right: 2rem;
 }
 
 /* Header */
@@ -980,13 +1009,14 @@ h1 span {
 }
 .chat-title    { font-weight: 700; font-size: 0.95rem; line-height: 1.2; }
 .chat-subtitle { font-size: 0.72rem; opacity: 0.8; }
-.chat-close-btn {
+.chat-close-btn, .chat-resize-btn {
     background: rgba(255,255,255,0.15); border: none; color: #fff;
     width: 28px; height: 28px; border-radius: 50%;
     cursor: pointer; display: flex; align-items: center; justify-content: center;
     font-size: 0.9rem; transition: background 0.2s ease;
 }
-.chat-close-btn:hover { background: rgba(255,255,255,0.3); }
+.chat-close-btn:hover, .chat-resize-btn:hover { background: rgba(255,255,255,0.3); }
+.chat-header-actions { display: flex; align-items: center; gap: 0.4rem; }
 
 /* Messages */
 .chat-messages {
@@ -1023,6 +1053,36 @@ h1 span {
 }
 .chat-bot .chat-bubble {
     background: #f1f5f9; color: var(--text-primary); border-bottom-left-radius: 4px;
+}
+
+/* Suggestion chips */
+.chat-suggestions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    padding: 0.25rem 0;
+    animation: chatMsgIn 0.25s ease;
+}
+
+.chat-suggestion-btn {
+    background: rgba(99,102,241,0.07);
+    border: 1px solid rgba(99,102,241,0.22);
+    color: var(--primary-color);
+    border-radius: 10px;
+    padding: 0.5rem 0.85rem;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+    line-height: 1.4;
+}
+
+.chat-suggestion-btn:hover {
+    background: rgba(99,102,241,0.14);
+    border-color: rgba(99,102,241,0.45);
+    transform: translateX(3px);
 }
 
 /* Typing indicator */
@@ -1070,6 +1130,36 @@ h1 span {
     .chat-window     { width: calc(100vw - 2rem); right: 1rem; bottom: 5rem; }
     .chat-toggle-btn { right: 1rem; bottom: 1rem; }
 }
+
+/* ── Copy Button ─────────────────────────────────────────────────── */
+.entity-list li { position: relative; }
+
+.copy-btn {
+    position: absolute;
+    top: 0.55rem;
+    right: 0.55rem;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    color: #94a3b8;
+    width: 26px;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 0.75rem;
+    opacity: 0;
+    transition: opacity 0.15s ease, background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    flex-shrink: 0;
+}
+.entity-list li:hover .copy-btn { opacity: 1; }
+.copy-btn:hover {
+    background: rgba(99,102,241,0.1);
+    border-color: rgba(99,102,241,0.25);
+    color: var(--primary-color);
+}
+.copy-btn.copy-ok { color: #22c55e !important; opacity: 1 !important; }
 
 /* ── Complex Term Chips (with hover tooltip) ─────────────────────── */
 .term-chip {
@@ -1251,3 +1341,105 @@ h1 span {
     color: #334155;
     line-height: 1.45;
 }
+
+/* ══════════════════════════════════════════════════════════════════
+   DARK MODE
+   ══════════════════════════════════════════════════════════════════ */
+[data-theme="dark"] {
+    --bg-color: #0f172a;
+    --panel-bg: rgba(15, 23, 42, 0.92);
+    --panel-border: rgba(51, 65, 85, 0.7);
+    --text-primary: #e2e8f0;
+    --text-secondary: #94a3b8;
+    --glass-shadow: 0 10px 40px -10px rgba(0,0,0,0.6);
+}
+
+[data-theme="dark"] body {
+    background-color: #0f172a;
+    background-image: radial-gradient(#1e293b 1px, transparent 1px);
+    color: #e2e8f0;
+}
+
+[data-theme="dark"] h1           { color: #f1f5f9; }
+[data-theme="dark"] .subtitle    { color: #94a3b8; }
+[data-theme="dark"] .app-brand   { color: #f1f5f9; }
+[data-theme="dark"] .page-title  { color: #f1f5f9; border-bottom-color: #1e293b; }
+
+/* Upload */
+[data-theme="dark"] .upload-area { border-color: #334155; background: rgba(15,23,42,0.6); }
+[data-theme="dark"] .upload-area h2 { color: #f1f5f9; }
+[data-theme="dark"] .upload-area p  { color: #94a3b8; }
+[data-theme="dark"] .upload-area:hover { border-color: var(--primary-color); background: rgba(99,102,241,0.1); }
+[data-theme="dark"] .file-info { background: #1e293b; border-color: #334155; }
+
+/* Buttons */
+[data-theme="dark"] .secondary-btn { background: #1e293b; color: #e2e8f0; border-color: #334155; }
+[data-theme="dark"] .secondary-btn:hover { background: #334155; }
+[data-theme="dark"] .nav-icon-btn { border-color: #334155; color: #94a3b8; }
+[data-theme="dark"] .nav-icon-btn:hover { background: #1e293b; color: var(--primary-color); border-color: var(--primary-color); }
+
+/* Nav */
+[data-theme="dark"] .nav-btn { color: #94a3b8; }
+[data-theme="dark"] .nav-btn:hover { background: #1e293b; color: #e2e8f0; }
+[data-theme="dark"] .nav-btn.active { background: rgba(99,102,241,0.18); color: #818cf8; }
+
+/* Metadata banner */
+[data-theme="dark"] .metadata-banner { background: rgba(34,197,94,0.08); color: #86efac; }
+
+/* Lists */
+[data-theme="dark"] .entity-list li { background: #1e293b; border-color: #334155; color: #e2e8f0; }
+[data-theme="dark"] .summary-text   { color: #cbd5e1; }
+
+/* Financial cards */
+[data-theme="dark"] .fin-card-title   { color: #f1f5f9; }
+[data-theme="dark"] .fin-card-meaning { color: #94a3b8; }
+
+/* Executive summary */
+[data-theme="dark"] .exec-summary    { background: linear-gradient(135deg,rgba(99,102,241,0.12),rgba(99,102,241,0.04)); border-color: rgba(99,102,241,0.25); }
+[data-theme="dark"] .exec-detail-value { color: #cbd5e1; }
+
+/* Insights */
+[data-theme="dark"] .stat-card      { background: rgba(30,41,59,0.85); border-color: rgba(51,65,85,0.7); }
+[data-theme="dark"] .stat-value     { color: #f1f5f9; }
+[data-theme="dark"] .stat-label     { color: #94a3b8; }
+[data-theme="dark"] .insight-card   { background: rgba(30,41,59,0.85); border-color: rgba(51,65,85,0.6); }
+[data-theme="dark"] .insight-card-header { color: #94a3b8; }
+[data-theme="dark"] .health-arc-number  { color: #f1f5f9; }
+[data-theme="dark"] .health-desc        { color: #94a3b8; }
+[data-theme="dark"] .donut-center-label { color: #f1f5f9; }
+[data-theme="dark"] .donut-legend-item  { color: #94a3b8; }
+[data-theme="dark"] .bar-label  { color: #94a3b8; }
+[data-theme="dark"] .bar-track  { background: rgba(255,255,255,0.06); }
+[data-theme="dark"] .bar-count  { color: #e2e8f0; }
+[data-theme="dark"] .doc-intel-item  { background: rgba(99,102,241,0.08); }
+[data-theme="dark"] .doc-intel-label { color: #94a3b8; }
+[data-theme="dark"] .doc-intel-value { color: #e2e8f0; }
+[data-theme="dark"] .ai-insight-item  { background: rgba(30,41,59,0.7); border-color: rgba(51,65,85,0.5); }
+[data-theme="dark"] .ai-insight-title { color: #f1f5f9; }
+[data-theme="dark"] .ai-insight-desc  { color: #94a3b8; }
+
+/* Chips */
+[data-theme="dark"] .term-chip { background: rgba(99,102,241,0.15); border-color: rgba(99,102,241,0.4); color: #818cf8; }
+[data-theme="dark"] .risk-kw   { background: rgba(224,122,95,0.15); border-color: rgba(224,122,95,0.35); color: #fca5a5; }
+[data-theme="dark"] .fin-chip  { background: rgba(242,204,143,0.15); border-color: rgba(242,204,143,0.4); color: #fcd34d; }
+
+/* Copy button */
+[data-theme="dark"] .copy-btn { color: #475569; }
+[data-theme="dark"] .copy-btn:hover { background: rgba(99,102,241,0.15); color: #818cf8; }
+
+/* Lang buttons */
+[data-theme="dark"] .lang-btn { background: #1e293b; color: #e2e8f0; border-color: #334155; }
+[data-theme="dark"] .lang-btn.lang-active { background: var(--primary-color); color: #fff; border-color: var(--primary-color); }
+
+/* Chatbot */
+[data-theme="dark"] .chat-window { background: rgba(10,15,30,0.97); border-color: rgba(51,65,85,0.7); }
+[data-theme="dark"] .chat-bot .chat-bubble { background: #1e293b; color: #e2e8f0; }
+[data-theme="dark"] .chat-input { background: #1e293b; color: #e2e8f0; border-color: #334155; }
+[data-theme="dark"] .chat-input:focus { border-color: var(--primary-color); }
+[data-theme="dark"] .chat-input-row { background: rgba(10,15,30,0.8); border-top-color: #334155; }
+[data-theme="dark"] .chat-welcome-msg { color: #94a3b8; }
+[data-theme="dark"] .chat-suggestion-btn { background: rgba(99,102,241,0.1); border-color: rgba(99,102,241,0.25); }
+
+/* Orbs */
+[data-theme="dark"] .orb-1 { background: radial-gradient(circle, rgba(30,41,59,0.5) 0%, transparent 70%); }
+[data-theme="dark"] .orb-2 { background: radial-gradient(circle, rgba(15,23,42,0.5) 0%, transparent 70%); }

@@ -20,6 +20,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const chatToggleBtn = document.getElementById('chat-toggle-btn');
     const chatWindow    = document.getElementById('chat-window');
     const chatCloseBtn  = document.getElementById('chat-close-btn');
+    const chatResizeBtn = document.getElementById('chat-resize-btn');
     const chatInputEl   = document.getElementById('chat-input');
     const chatSendBtn   = document.getElementById('chat-send-btn');
     const chatMessages  = document.getElementById('chat-messages');
@@ -64,6 +65,25 @@ document.addEventListener('DOMContentLoaded', () => {
         currentLang = lang;
         console.log('[lang] currentLang is now:', currentLang);
     }
+
+    // ── Dark mode ─────────────────────────────────────────────────────────────
+    const darkModeBtn = document.getElementById('dark-mode-btn');
+    const htmlEl = document.documentElement;
+
+    function applyTheme(dark) {
+        htmlEl.setAttribute('data-theme', dark ? 'dark' : 'light');
+        darkModeBtn.querySelector('i').className = dark ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+        darkModeBtn.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
+    }
+
+    // Restore saved preference
+    applyTheme(localStorage.getItem('theme') === 'dark');
+
+    darkModeBtn.addEventListener('click', () => {
+        const isDark = htmlEl.getAttribute('data-theme') === 'dark';
+        applyTheme(!isDark);
+        localStorage.setItem('theme', isDark ? 'light' : 'dark');
+    });
 
     // ── Drag-and-drop ─────────────────────────────────────────────────────────
     ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(evt => {
@@ -157,6 +177,7 @@ document.addEventListener('DOMContentLoaded', () => {
         populateList('obligations-list', data.obligations);
         renderFinancialList(data.financial_terms);
         populateList('clauses-list',     data.clauses);
+        buildClauseFilters();
         applyHighlights(data);
     }
 
@@ -178,8 +199,9 @@ document.addEventListener('DOMContentLoaded', () => {
         // Render insights dashboard from already-loaded data
         renderInsightsDashboard(data);
 
-        // Enable chatbot for the loaded document
+        // Enable chatbot and download button for the loaded document
         enableChatbot();
+        downloadBtn.classList.remove('hidden');
 
         // Reset language to EN (new doc always starts in English)
         kannadaData = null;
@@ -226,6 +248,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (elementId === 'risks-list') {
                     li.setAttribute('data-severity', badgeText.toLowerCase());
                 }
+                if (elementId === 'clauses-list') {
+                    li.setAttribute('data-category', badgeText.toLowerCase());
+                }
 
                 const badgeSpan = document.createElement('span');
                 badgeSpan.className = 'badge badge-' + badgeText.toLowerCase().replace(/[^a-z0-9]/g, '-');
@@ -236,12 +261,33 @@ document.addEventListener('DOMContentLoaded', () => {
                 li.textContent = cleanText;
             }
 
+            attachCopyBtn(li);
             ul.appendChild(li);
         });
 
         if (ul.children.length === 0) {
             ul.innerHTML = '<li style="border-left-color:transparent;color:#94a3b8;font-style:italic;">No items found in this category.</li>';
         }
+    }
+
+    function attachCopyBtn(li) {
+        const copyText = li.textContent.trim();
+        const btn = document.createElement('button');
+        btn.className = 'copy-btn';
+        btn.title = 'Copy';
+        btn.innerHTML = '<i class="fa-regular fa-copy"></i>';
+        btn.addEventListener('click', e => {
+            e.stopPropagation();
+            navigator.clipboard.writeText(copyText).then(() => {
+                btn.innerHTML = '<i class="fa-solid fa-check"></i>';
+                btn.classList.add('copy-ok');
+                setTimeout(() => {
+                    btn.innerHTML = '<i class="fa-regular fa-copy"></i>';
+                    btn.classList.remove('copy-ok');
+                }, 1500);
+            });
+        });
+        li.appendChild(btn);
     }
 
     /**
@@ -306,6 +352,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 li.textContent = title;
             }
 
+            attachCopyBtn(li);
             ul.appendChild(li);
         });
 
@@ -528,6 +575,64 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         });
     });
+
+    // ── Clause category filter (built dynamically after each analysis) ─────────
+    const CAT_COLORS = {
+        payment: '#6366f1', termination: '#e07a5f', liability: '#f2cc8f',
+        insurance: '#81b29a', confidentiality: '#3d405b',
+        'room rent': '#06b6d4', 'sub-limit': '#8b5cf6',
+        exclusion: '#f43f5e', 'waiting period': '#f97316', 'co-pay': '#10b981',
+    };
+
+    function buildClauseFilters() {
+        const container = document.getElementById('clause-filter-container');
+        container.innerHTML = '';
+
+        const categories = [];
+        document.querySelectorAll('#clauses-list li[data-category]').forEach(li => {
+            const cat = li.getAttribute('data-category');
+            if (cat && !categories.includes(cat)) categories.push(cat);
+        });
+
+        if (!categories.length) return;
+
+        function applyClauseFilter(filter, btns) {
+            btns.forEach(b => {
+                const isActive = b.getAttribute('data-filter') === filter;
+                b.classList.toggle('active', isActive);
+                const color = b.style.borderColor;
+                b.style.backgroundColor = isActive ? (color || 'var(--primary-color)') : 'transparent';
+                b.style.color = isActive ? '#fff' : (color || '');
+            });
+            document.querySelectorAll('#clauses-list li').forEach(li => {
+                if (!li.getAttribute('data-category')) return;
+                li.style.display = (filter === 'all' || li.getAttribute('data-category') === filter)
+                    ? 'list-item' : 'none';
+            });
+        }
+
+        const allBtn = document.createElement('button');
+        allBtn.className = 'btn secondary-btn active';
+        allBtn.setAttribute('data-filter', 'all');
+        allBtn.textContent = 'All';
+
+        const btns = [allBtn];
+        categories.forEach(cat => {
+            const color = CAT_COLORS[cat] || '#94a3b8';
+            const btn = document.createElement('button');
+            btn.className = 'btn secondary-btn';
+            btn.setAttribute('data-filter', cat);
+            btn.textContent = cat.charAt(0).toUpperCase() + cat.slice(1);
+            btn.style.borderColor = color;
+            btn.style.color = color;
+            btns.push(btn);
+        });
+
+        btns.forEach(btn => {
+            btn.addEventListener('click', () => applyClauseFilter(btn.getAttribute('data-filter'), btns));
+            container.appendChild(btn);
+        });
+    }
 
     // ── Page navigation ───────────────────────────────────────────────────────
     const navBtns      = document.querySelectorAll('.nav-btn');
@@ -839,16 +944,121 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // ── Download Report ───────────────────────────────────────────────────────
+    const downloadBtn = document.getElementById('download-btn');
+    downloadBtn.addEventListener('click', downloadReport);
+
+    function downloadReport() {
+        if (!englishData) return;
+        const d = englishData;
+
+        function sectionHtml(title, icon, items, emptyMsg) {
+            if (!items || !items.length) return '';
+            const valid = items.filter(x => x && !/no specific|no items|not identified/i.test(x));
+            if (!valid.length) return '';
+            return '<div class="section"><h2>' + icon + ' ' + title + '</h2><ul>'
+                + valid.map(item => {
+                    const clean = item.replace(/^[\s\-]+/, '');
+                    const badge = clean.match(/^\[([^\]]+)\]\s*([\s\S]*)/);
+                    if (badge) return '<li><span class="badge">' + badge[1] + '</span> ' + badge[2] + '</li>';
+                    return '<li>' + clean + '</li>';
+                }).join('') + '</ul></div>';
+        }
+
+        const finSection = (() => {
+            const items = (d.financial_terms || []).filter(x => x && !/no financial|not identified/i.test(x.trim()));
+            if (!items.length) return '';
+            return '<div class="section"><h2>💰 Financial Terms</h2><ul>'
+                + items.map(raw => {
+                    const parts = raw.split('|').map(p => p.trim());
+                    if (parts.length >= 2) {
+                        return '<li><strong>' + parts[0] + '</strong>'
+                            + (parts[1] ? ' — <span class="amount">' + parts[1] + '</span>' : '')
+                            + (parts[2] ? '<br><span class="meaning">' + parts[2] + '</span>' : '')
+                            + '</li>';
+                    }
+                    return '<li>' + raw + '</li>';
+                }).join('') + '</ul></div>';
+        })();
+
+        const execHtml = d.executive ? '<div class="exec-box">'
+            + '<div class="exec-rating">' + (d.executive.rating || '') + '</div>'
+            + '<div><strong>Key Strength:</strong> ' + (d.executive.key_strength || '—') + '</div>'
+            + '<div><strong>Biggest Risk:</strong> '  + (d.executive.biggest_risk  || '—') + '</div>'
+            + '</div>' : '';
+
+        const html = `<!DOCTYPE html><html><head><meta charset="UTF-8">
+<title>Legal Analysis Report</title>
+<style>
+  body{font-family:Georgia,serif;max-width:800px;margin:40px auto;padding:0 24px;color:#1e293b;line-height:1.7}
+  h1{font-size:1.8rem;color:#0f172a;border-bottom:3px solid #6366f1;padding-bottom:8px;margin-bottom:4px}
+  .meta{color:#64748b;font-size:0.85rem;margin-bottom:32px}
+  .exec-box{background:#f0f4ff;border-left:4px solid #6366f1;border-radius:8px;padding:14px 18px;margin-bottom:24px;display:flex;flex-direction:column;gap:6px;font-size:0.9rem}
+  .exec-rating{font-size:1.1rem;font-weight:700;color:#4338ca;text-transform:uppercase;letter-spacing:.06em}
+  .section{margin-bottom:28px}
+  h2{font-size:1.15rem;color:#334155;border-bottom:1px solid #e2e8f0;padding-bottom:6px;margin-bottom:12px}
+  ul{margin:0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+  li{background:#f8fafc;border-left:4px solid #6366f1;border-radius:6px;padding:10px 14px;font-size:0.88rem}
+  .badge{background:#6366f1;color:#fff;border-radius:4px;padding:2px 7px;font-size:0.72rem;font-weight:700;margin-right:6px;vertical-align:middle}
+  .amount{background:#fef3c7;color:#92400e;border-radius:4px;padding:1px 7px;font-weight:700;font-size:0.82rem}
+  .meaning{color:#64748b;font-size:0.82rem}
+  .summary-box{background:#f8fafc;border-radius:8px;padding:16px;font-size:0.9rem;white-space:pre-wrap;line-height:1.75}
+  @media print{body{margin:0}}
+</style></head><body>
+<h1>⚖️ LegalLens AI — Analysis Report</h1>
+<div class="meta">${d.metadata || ''}</div>
+${execHtml}
+<div class="section"><h2>📄 Summary</h2><div class="summary-box">${d.summary || ''}</div></div>
+${sectionHtml('Identified Risks',      '⚠️', d.risks,         '')}
+${sectionHtml('Obligations',           '📋', d.obligations,   '')}
+${finSection}
+${sectionHtml('Categorized Clauses',   '📃', d.clauses,       '')}
+${sectionHtml('Complex Terms',         '📖', d.complex_terms, '')}
+<script>window.onload=()=>window.print();<\/script>
+</body></html>`;
+
+        const win = window.open('', '_blank');
+        win.document.write(html);
+        win.document.close();
+    }
+
     // ── Chatbot ───────────────────────────────────────────────────────────────
+    const CHAT_SUGGESTIONS = [
+        'What are the key risks in this document?',
+        'Summarize the main financial terms.',
+        'What are my obligations under this contract?',
+    ];
+
+    function removeSuggestions() {
+        const el = document.getElementById('chat-suggestions');
+        if (el) el.remove();
+    }
+
     function enableChatbot() {
         chatToggleBtn.classList.add('chat-btn-visible');
         chatInputEl.disabled  = false;
         chatSendBtn.disabled  = false;
+
+        const suggestionsHtml = '<div id="chat-suggestions" class="chat-suggestions">'
+            + CHAT_SUGGESTIONS.map(q =>
+                '<button class="chat-suggestion-btn">' + q + '</button>'
+            ).join('')
+            + '</div>';
+
         chatMessages.innerHTML =
             '<div class="chat-welcome-msg">'
             + '<i class="fa-solid fa-robot chat-welcome-icon"></i>'
             + '<p>Document analyzed! Ask me anything about its contents.</p>'
-            + '</div>';
+            + '</div>'
+            + suggestionsHtml;
+
+        document.querySelectorAll('.chat-suggestion-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                chatInputEl.value = btn.textContent;
+                removeSuggestions();
+                sendChatMessage();
+            });
+        });
     }
 
     function disableChatbot() {
@@ -871,6 +1081,22 @@ document.addEventListener('DOMContentLoaded', () => {
 
     chatCloseBtn.addEventListener('click', () => chatWindow.classList.remove('chat-open'));
 
+    const CHAT_SIZES = [
+        { cls: '',             icon: 'fa-expand',   title: 'Expand' },
+        { cls: 'chat-size-lg', icon: 'fa-up-right-and-down-left-from-center', title: 'Expand more' },
+        { cls: 'chat-size-xl', icon: 'fa-compress', title: 'Restore' },
+    ];
+    let chatSizeIdx = 0;
+    chatResizeBtn.addEventListener('click', () => {
+        if (CHAT_SIZES[chatSizeIdx].cls) chatWindow.classList.remove(CHAT_SIZES[chatSizeIdx].cls);
+        chatSizeIdx = (chatSizeIdx + 1) % CHAT_SIZES.length;
+        const next = CHAT_SIZES[chatSizeIdx];
+        if (next.cls) chatWindow.classList.add(next.cls);
+        chatResizeBtn.querySelector('i').className = 'fa-solid ' + next.icon;
+        chatResizeBtn.title = next.title;
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    });
+
     chatSendBtn.addEventListener('click', sendChatMessage);
     chatInputEl.addEventListener('keydown', e => {
         if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendChatMessage(); }
@@ -879,6 +1105,7 @@ document.addEventListener('DOMContentLoaded', () => {
     async function sendChatMessage() {
         const msg = chatInputEl.value.trim();
         if (!msg || chatInputEl.disabled) return;
+        removeSuggestions();
 
         chatInputEl.value    = '';
         chatInputEl.disabled = true;
@@ -940,6 +1167,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // Reset state
         englishData = null;
         kannadaData = null;
+        downloadBtn.classList.add('hidden');
 
         // Reset UI labels back to English
         applyLanguageLabels('en');

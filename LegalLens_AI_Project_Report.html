@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>LegalLens AI — Project Achievements Report</title>
+<style>
+  /* ── Reset & Base ── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Georgia, serif;
+    background: #f0f4ff;
+    color: #1e293b;
+    line-height: 1.7;
+    padding: 0;
+  }
+
+  /* ── Cover Page ── */
+  .cover {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1e1b4b 0%, #312e81 40%, #4338ca 70%, #6366f1 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 40px;
+    page-break-after: always;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute;
+    width: 500px; height: 500px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 50%;
+    top: -120px; left: -120px;
+  }
+  .cover::after {
+    content: '';
+    position: absolute;
+    width: 400px; height: 400px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 50%;
+    bottom: -100px; right: -100px;
+  }
+  .cover-icon {
+    font-size: 5rem;
+    margin-bottom: 24px;
+    filter: drop-shadow(0 4px 20px rgba(0,0,0,0.4));
+  }
+  .cover h1 {
+    font-size: 3rem;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+  }
+  .cover h1 span { color: #a5b4fc; }
+  .cover .tagline {
+    font-size: 1.15rem;
+    color: #c7d2fe;
+    margin-bottom: 48px;
+    font-weight: 400;
+  }
+  .cover-divider {
+    width: 80px; height: 4px;
+    background: linear-gradient(90deg, #a5b4fc, #818cf8);
+    border-radius: 2px;
+    margin: 0 auto 48px;
+  }
+  .cover-meta {
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .cover-meta-item {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 12px;
+    padding: 16px 28px;
+    color: #e0e7ff;
+    font-size: 0.9rem;
+  }
+  .cover-meta-item strong { display: block; color: #fff; font-size: 1.05rem; margin-bottom: 2px; }
+  .cover-badge {
+    margin-top: 60px;
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 999px;
+    padding: 8px 24px;
+    color: #c7d2fe;
+    font-size: 0.82rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* ── Page Layout ── */
+  .page {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 56px 48px;
+  }
+
+  /* ── TOC ── */
+  .toc-page {
+    page-break-after: always;
+  }
+  .toc-title {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #312e81;
+    border-bottom: 3px solid #6366f1;
+    padding-bottom: 10px;
+    margin-bottom: 32px;
+  }
+  .toc-list { list-style: none; }
+  .toc-list li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px dashed #dde3f7;
+    font-size: 0.97rem;
+  }
+  .toc-list li:last-child { border-bottom: none; }
+  .toc-num {
+    background: #6366f1;
+    color: #fff;
+    border-radius: 50%;
+    width: 26px; height: 26px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem; font-weight: 700;
+    flex-shrink: 0;
+  }
+  .toc-dot { flex: 1; border-bottom: 1px dotted #cbd5e1; }
+
+  /* ── Section Header ── */
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 28px;
+    padding-bottom: 12px;
+    border-bottom: 3px solid #6366f1;
+  }
+  .section-icon {
+    width: 46px; height: 46px;
+    background: linear-gradient(135deg, #6366f1, #4338ca);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(99,102,241,0.3);
+  }
+  .section-header h2 {
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: #1e1b4b;
+  }
+  .section-header p {
+    font-size: 0.85rem;
+    color: #64748b;
+    margin-top: 2px;
+  }
+
+  /* ── Intro Box ── */
+  .intro-box {
+    background: linear-gradient(135deg, #eef2ff, #f0f4ff);
+    border-left: 5px solid #6366f1;
+    border-radius: 0 12px 12px 0;
+    padding: 20px 24px;
+    margin-bottom: 36px;
+    font-size: 0.95rem;
+    color: #334155;
+  }
+  .intro-box strong { color: #1e1b4b; }
+
+  /* ── Feature Table ── */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 32px;
+    font-size: 0.88rem;
+  }
+  thead tr {
+    background: linear-gradient(90deg, #4338ca, #6366f1);
+    color: #fff;
+  }
+  thead th {
+    padding: 12px 16px;
+    text-align: left;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+  }
+  thead th:last-child { text-align: center; width: 80px; }
+  tbody tr { border-bottom: 1px solid #e2e8f0; }
+  tbody tr:nth-child(even) { background: #f8fafc; }
+  tbody tr:hover { background: #eef2ff; }
+  tbody td { padding: 10px 16px; color: #334155; vertical-align: top; }
+  tbody td:last-child { text-align: center; }
+  .done { color: #16a34a; font-weight: 700; font-size: 1rem; }
+  .category-row td {
+    background: #eef2ff !important;
+    color: #3730a3;
+    font-weight: 600;
+    font-size: 0.82rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 8px 16px;
+  }
+
+  /* ── Bug Fix Card ── */
+  .bug-card {
+    background: #fff7ed;
+    border: 1.5px solid #fed7aa;
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 16px;
+  }
+  .bug-card h4 {
+    color: #9a3412;
+    font-size: 0.95rem;
+    margin-bottom: 8px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .bug-card p { font-size: 0.88rem; color: #57534e; line-height: 1.6; }
+  .bug-fix-card {
+    background: #f0fdf4;
+    border: 1.5px solid #bbf7d0;
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 16px;
+  }
+  .bug-fix-card h4 { color: #15803d; font-size: 0.95rem; margin-bottom: 8px; }
+  .bug-fix-card p { font-size: 0.88rem; color: #1c3a28; line-height: 1.6; }
+  code {
+    font-family: 'Consolas', 'Courier New', monospace;
+    background: #1e1b4b;
+    color: #a5b4fc;
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-size: 0.82rem;
+  }
+
+  /* ── Stats Row ── */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 36px;
+  }
+  .stat-card {
+    background: linear-gradient(135deg, #4338ca, #6366f1);
+    border-radius: 14px;
+    padding: 20px 16px;
+    text-align: center;
+    color: #fff;
+    box-shadow: 0 4px 16px rgba(99,102,241,0.25);
+  }
+  .stat-card .stat-num {
+    font-size: 2.2rem;
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .stat-card .stat-label { font-size: 0.78rem; opacity: 0.85; letter-spacing: 0.04em; }
+
+  /* ── Tech Stack ── */
+  .tech-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    margin-bottom: 32px;
+  }
+  .tech-item {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 14px 18px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  .tech-icon { font-size: 1.4rem; flex-shrink: 0; }
+  .tech-name { font-weight: 700; font-size: 0.9rem; color: #1e293b; }
+  .tech-desc { font-size: 0.8rem; color: #64748b; margin-top: 2px; }
+
+  /* ── Known Issues ── */
+  .issue-card {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid #f59e0b;
+    border-radius: 0 10px 10px 0;
+    padding: 14px 18px;
+    margin-bottom: 12px;
+    font-size: 0.88rem;
+    color: #334155;
+  }
+  .issue-card strong { color: #92400e; }
+
+  /* ── Footer ── */
+  .report-footer {
+    background: linear-gradient(135deg, #1e1b4b, #312e81);
+    color: #a5b4fc;
+    text-align: center;
+    padding: 40px 48px;
+    font-size: 0.85rem;
+    line-height: 1.8;
+    margin-top: 48px;
+    border-radius: 16px 16px 0 0;
+  }
+  .report-footer strong { color: #e0e7ff; }
+
+  /* ── Page Break Helpers ── */
+  .page-break { page-break-before: always; }
+  .no-break { page-break-inside: avoid; }
+
+  /* ── Print ── */
+  @media print {
+    body { background: #fff; }
+    .cover { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    thead tr { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .stat-card { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .section-icon { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .report-footer { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .toc-page, .page { max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!--  COVER PAGE                                                     -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<div class="cover">
+  <div class="cover-icon">⚖️</div>
+  <h1>LegalLens <span>AI</span></h1>
+  <p class="tagline">AI-Powered Contract Analysis &amp; Simplification</p>
+  <div class="cover-divider"></div>
+  <div class="cover-meta">
+    <div class="cover-meta-item">
+      <strong>Document Type</strong>Project Achievements Report
+    </div>
+    <div class="cover-meta-item">
+      <strong>Status</strong>In Development
+    </div>
+    <div class="cover-meta-item">
+      <strong>Date</strong>June 2026
+    </div>
+    <div class="cover-meta-item">
+      <strong>AI Engine</strong>Gemini 2.5 Flash
+    </div>
+  </div>
+  <div class="cover-badge">Confidential · Internal Use</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!--  TABLE OF CONTENTS                                              -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<div class="page toc-page">
+  <h2 class="toc-title">📋 Table of Contents</h2>
+  <ol class="toc-list">
+    <li><span class="toc-num">1</span> Project Overview &amp; Stats <span class="toc-dot"></span></li>
+    <li><span class="toc-num">2</span> Technology Stack <span class="toc-dot"></span></li>
+    <li><span class="toc-num">3</span> Backend Achievements (main.py &amp; ai_engine.py) <span class="toc-dot"></span></li>
+    <li><span class="toc-num">4</span> Frontend Achievements (UI &amp; UX) <span class="toc-dot"></span></li>
+    <li><span class="toc-num">5</span> AI Insights Dashboard <span class="toc-dot"></span></li>
+    <li><span class="toc-num">6</span> Language System (EN ↔ Kannada) <span class="toc-dot"></span></li>
+    <li><span class="toc-num">7</span> Chatbot Features <span class="toc-dot"></span></li>
+    <li><span class="toc-num">8</span> Inline Highlighting System <span class="toc-dot"></span></li>
+    <li><span class="toc-num">9</span> Bug Fixes <span class="toc-dot"></span></li>
+    <li><span class="toc-num">10</span> Known Issues &amp; Future Work <span class="toc-dot"></span></li>
+  </ol>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!--  SECTION 1 — PROJECT OVERVIEW & STATS                          -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<div class="page page-break">
+  <div class="section-header">
+    <div class="section-icon">🏛️</div>
+    <div>
+      <h2>Project Overview &amp; Stats</h2>
+      <p>High-level summary of what has been built</p>
+    </div>
+  </div>
+
+  <div class="intro-box">
+    <strong>LegalLens AI</strong> is a full-stack, single-page web application that lets users upload any legal PDF document (contracts, insurance policies, agreements) and receive a comprehensive AI-powered analysis — risks, obligations, financial terms, key clauses, executive rating, and more. The analysis is powered by <strong>Google Gemini 2.5 Flash</strong>. The app also supports bilingual output (English &amp; Kannada), an interactive chatbot for follow-up questions, and a printable PDF download of the report.
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-num">7</div>
+      <div class="stat-label">Analysis Sections</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">3</div>
+      <div class="stat-label">API Endpoints</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">2</div>
+      <div class="stat-label">Languages</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">6</div>
+      <div class="stat-label">Dashboard Widgets</div>
+    </div>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-num">5</div>
+      <div class="stat-label">Gemini AI Calls per Doc</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">3</div>
+      <div class="stat-label">Highlight Chip Types</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">∞</div>
+      <div class="stat-label">Chat Turns Supported</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">100%</div>
+      <div class="stat-label">Client-Side SPA</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!--  SECTION 2 — TECHNOLOGY STACK                                   -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<div class="page page-break">
+  <div class="section-header">
+    <div class="section-icon">🛠️</div>
+    <div>
+      <h2>Technology Stack</h2>
+      <p>Libraries and services powering LegalLens AI</p>
+    </div>
+  </div>
+
+  <div class="tech-grid">
+    <div class="tech-item">
+      <div class="tech-icon">⚡</div>
+      <div>
+        <div class="tech-name">FastAPI</div>
+        <div class="tech-desc">High-performance Python web framework. Serves 3 REST endpoints with Pydantic validation and hot-reload via Uvicorn.</div>
+      </div>
+    </div>
+    <div class="tech-item">
+      <div class="tech-icon">🤖</div>
+      <div>
+        <div class="tech-name">Google Gemini 2.5 Flash</div>
+        <div class="tech-desc">Core AI engine for document analysis, semantic deduplication, executive summaries, translation, and chatbot Q&amp;A.</div>
+      </div>
+    </div>
+    <div class="tech-item">
+      <div class="tech-icon">📄</div>
+      <div>
+        <div class="tech-name">pdfplumber</div>
+        <div class="tech-desc">Extracts raw text from uploaded PDF files with high fidelity, page by page.</div>
+      </div>
+    </div>
+    <div class="tech-item">
+      <div class="tech-icon">✂️</div>
+      <div>
+        <div class="tech-name">LangChain Text Splitters</div>
+        <div class="tech-desc">Sentence-aware chunking (4000 chars, 300 overlap) to split large PDFs into digestible segments.</div>
+      </div>
+    </div>
+    <div class="tech-item">
+      <div class="tech-icon">📊</div>
+      <div>
+        <div class="tech-name">Matplotlib</div>
+        <div class="tech-desc">Generates pie and bar charts as base64 PNG images returned inline with the analysis JSON.</div>
+      </div>
+    </div>
+    <div class="tech-item">
+      <div class="tech-icon">🌐</div>
+      <div>
+        <div class="tech-name">Vanilla JS / HTML5 / CSS3</div>
+        <div class="tech-desc">Zero-framework SPA — all UI logic in script.js with glassmorphism CSS design system.</div>
+      </div>
+    </div>
+    <div class="tech-item">
+      <div class="tech-icon">🎨</div>
+      <div>
+        <div class="tech-name">Font Awesome 6</div>
+        <div class="tech-desc">Icon library used throughout navigation, section headers, stat cards, and chatbot UI.</div>
+      </div>
+    </div>
+    <div class="tech-item">
+      <div class="tech-icon">🔤</div>
+      <div>
+        <div class="tech-name">Google Fonts (Outfit)</div>
+        <div class="tech-desc">Clean, modern sans-serif typeface used across the entire application.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!--  SECTION 3 — BACKEND ACHIEVEMENTS                               -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<div class="page page-break">
+  <div class="section-header">
+    <div class="section-icon">⚙️</div>
+    <div>
+      <h2>Backend Achievements</h2>
+      <p>main.py · ai_engine.py</p>
+    </div>
+  </div>
+
+  <table>
+    <thead>
+      <tr><th style="width:55%">Feature</th><th>Description</th><th>✓</th></tr>
+    </thead>
+    <tbody>
+      <tr class="category-row"><td colspan="3">Core API</td></tr>
+      <tr><td>FastAPI server with hot-reload</td><td>Uvicorn with <code>reload=True</code></td><td class="done">✅</td></tr>
+      <tr><td>POST /upload endpoint</td><td>Receives PDF, runs full analysis, returns JSON</td><td class="done">✅</td></tr>
+      <tr><td>POST /translate-kannada endpoint</td><td>Translates all text fields via single Gemini call</td><td class="done">✅</td></tr>
+      <tr><td>POST /chat endpoint</td><td>Context-aware Q&amp;A with document grounding</td><td class="done">✅</td></tr>
+      <tr><td>Static file serving</td><td>Mounts <code>/static</code> directory for HTML/CSS/JS</td><td class="done">✅</td></tr>
+
+      <tr class="category-row"><td colspan="3">PDF Processing</td></tr>
+      <tr><td>PDF text extraction</td><td>pdfplumber, page-by-page with error handling</td><td class="done">✅</td></tr>
+      <tr><td>Smart sentence-aware chunking</td><td>4000-char chunks, 300-char overlap via LangChain</td><td class="done">✅</td></tr>
+      <tr><td>Chunk cap &amp; merge</td><td>Merges adjacent chunks down to ≤5 for speed</td><td class="done">✅</td></tr>
+
+      <tr class="category-row"><td colspan="3">AI Analysis Pipeline</td></tr>
+      <tr><td>Lazy model loading</td><td><code>_load_model()</code> called on first use only</td><td class="done">✅</td></tr>
+      <tr><td>Chunked Gemini prompting</td><td>Each chunk analyzed for all 6 categories</td><td class="done">✅</td></tr>
+      <tr><td>Badge-type router in parser</td><td>[High/Med/Low] → risks; [Payment/...] → clauses</td><td class="done">✅</td></tr>
+      <tr><td>Section-header state machine</td><td>Robust line-by-line parser for AI output format</td><td class="done">✅</td></tr>
+      <tr><td>Case-insensitive exact dedup</td><td>Removes identical strings across chunks</td><td class="done">✅</td></tr>
+      <tr><td>Semantic deduplication</td><td>Single Gemini call collapses paraphrased duplicates</td><td class="done">✅</td></tr>
+      <tr><td>Executive Summary generation</td><td>Gemini rates doc: Excellent/Good/Average/Poor + key strength + biggest risk</td><td class="done">✅</td></tr>
+      <tr><td>Algorithmic exec summary fallback</td><td>Computed from risk counts if Gemini call fails</td><td class="done">✅</td></tr>
+      <tr><td>Chart generation</td><td>Pie + bar charts as base64 PNGs via matplotlib</td><td class="done">✅</td></tr>
+
+      <tr class="category-row"><td colspan="3">Chatbot Backend</td></tr>
+      <tr><td>Document text grounding</td><td>First 30k chars of PDF sent in every chat prompt</td><td class="done">✅</td></tr>
+      <tr><td>Conversation history</td><td>Last 8 turns formatted and injected into prompt</td><td class="done">✅</td></tr>
+      <tr><td>Kannada auto-detection</td><td>Unicode block U+0C80–U+0CFF regex → reply in Kannada</td><td class="done">✅</td></tr>
+      <tr><td>Safety filter handling</td><td>Catches Gemini ValueError (blocked) gracefully — no crash</td><td class="done">✅</td></tr>
+      <tr><td>Network error fallback</td><td>Returns a localised fallback message on any error</td><td class="done">✅</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!--  SECTION 4 — FRONTEND ACHIEVEMENTS                              -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<div class="page page-break">
+  <div class="section-header">
+    <div class="section-icon">🖥️</div>
+    <div>
+      <h2>Frontend Achievements</h2>
+      <p>index.html · script.js · style.css</p>
+    </div>
+  </div>
+
+  <table>
+    <thead>
+      <tr><th style="width:55%">Feature</th><th>Description</th><th>✓</th></tr>
+    </thead>
+    <tbody>
+      <tr class="category-row"><td colspan="3">Upload &amp; Analysis Flow</td></tr>
+      <tr><td>Drag-and-drop PDF upload</td><td>Full drag events with hover highlight on drop zone</td><td class="done">✅</td></tr>
+      <tr><td>File-picker fallback</td><td>Hidden <code>&lt;input type="file"&gt;</code> triggered by button</td><td class="done">✅</td></tr>
+      <tr><td>Animated loading screen</td><td>Spinner + animated progress bar + tip text</td><td class="done">✅</td></tr>
+      <tr><td>SPA view switching</td><td>Initial view hidden, app view revealed — no page reload</td><td class="done">✅</td></tr>
+      <tr><td>Clean "New Analysis" reset</td><td>All state, chatbot, language, and UI fully reset</td><td class="done">✅</td></tr>
+
+      <tr class="category-row"><td colspan="3">7-Section Navigation</td></tr>
+      <tr><td>Summary page</td><td>Plain-English text + Executive Card (rating, strength, risk)</td><td class="done">✅</td></tr>
+      <tr><td>Complex Terms page</td><td>Legal jargon explained with inline tooltip chips</td><td class="done">✅</td></tr>
+      <tr><td>Risks page</td><td>Badged High/Medium/Low with live filter buttons</td><td class="done">✅</td></tr>
+      <tr><td>Obligations page</td><td>Plain list with copy buttons</td><td class="done">✅</td></tr>
+      <tr><td>Financials page</td><td>Structured cards: Title | Amount | Meaning</td><td class="done">✅</td></tr>
+      <tr><td>Clauses page</td><td>Categorized with dynamic filter buttons per category</td><td class="done">✅</td></tr>
+      <tr><td>Insights page</td><td>Full analytics dashboard (see Section 5)</td><td class="done">✅</td></tr>
+      <tr><td>Smooth page transitions</td><td>CSS opacity + scale animations on section switch</td><td class="done">✅</td></tr>
+
+      <tr class="category-row"><td colspan="3">UX &amp; Polish</td></tr>
+      <tr><td>Dark mode toggle</td><td>Persisted in <code>localStorage</code> across sessions</td><td class="done">✅</td></tr>
+      <tr><td>Glassmorphism design system</td><td>CSS custom properties, backdrop-filter, gradient orbs</td><td class="done">✅</td></tr>
+      <tr><td>Animated background orbs</td><td>Two floating gradient orbs on upload screen</td><td class="done">✅</td></tr>
+      <tr><td>Copy-to-clipboard button</td><td>On every list item; shows ✓ tick on success</td><td class="done">✅</td></tr>
+      <tr><td>Responsive layout</td><td>Mobile breakpoint at 600px for chatbot &amp; layout</td><td class="done">✅</td></tr>
+      <tr><td>Download Report button</td><td>Generates print-ready HTML report in new tab, auto-prints</td><td class="done">✅</td></tr>
+      <tr><td>Metadata banner</td><td>Shows word count + chunk count after analysis</td><td class="done">✅</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!--  SECTION 5 — AI INSIGHTS DASHBOARD                             -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<div class="page page-break">
+  <div class="section-header">
+    <div class="section-icon">📊</div>
+    <div>
+      <h2>AI Analytical Insights Dashboard</h2>
+      <p>6-widget visual dashboard — fully client-side, no extra API calls</p>
+    </div>
+  </div>
+
+  <table>
+    <thead>
+      <tr><th style="width:30%">Widget</th><th>What it Shows</th><th>✓</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Animated Stat Cards</strong></td>
+        <td>Count-up animation for Risks, Obligations, Financial Terms, and Clauses totals</td>
+        <td class="done">✅</td>
+      </tr>
+      <tr>
+        <td><strong>Contract Health Score</strong></td>
+        <td>SVG arc gauge 0–100. Score derived from risk severity counts. Color coded: Green (≥80 Good), Amber (≥50 Fair), Red (&lt;50 High Risk)</td>
+        <td class="done">✅</td>
+      </tr>
+      <tr>
+        <td><strong>Risk Distribution Donut</strong></td>
+        <td>SVG donut chart showing High / Medium / Low risk split with percentage legend</td>
+        <td class="done">✅</td>
+      </tr>
+      <tr>
+        <td><strong>Clause Category Bar Chart</strong></td>
+        <td>Animated horizontal bars per clause category (Payment, Termination, Liability, etc.) with color coding</td>
+        <td class="done">✅</td>
+      </tr>
+      <tr>
+        <td><strong>Document Intelligence Panel</strong></td>
+        <td>Word count, sections analyzed, total findings, complexity rating (High/Medium/Low), estimated read time, AI engine label</td>
+        <td class="done">✅</td>
+      </tr>
+      <tr>
+        <td><strong>AI Key Insights Grid</strong></td>
+        <td>Dynamic cards highlighting top findings: high-risk clauses, obligations count, financial terms, health score — with staggered animation</td>
+        <td class="done">✅</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!--  SECTION 6 — LANGUAGE SYSTEM                                    -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<div class="page page-break">
+  <div class="section-header">
+    <div class="section-icon">🌐</div>
+    <div>
+      <h2>Language System (English ↔ Kannada)</h2>
+      <p>Full bilingual support across the entire app</p>
+    </div>
+  </div>
+
+  <table>
+    <thead>
+      <tr><th style="width:55%">Feature</th><th>Detail</th><th>✓</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>EN / ಕನ್ನಡ toggle buttons in top nav</td><td>Instantly switch all content</td><td class="done">✅</td></tr>
+      <tr><td>Translation spinner &amp; disabled state</td><td>Both buttons disabled during API call to prevent double-tap</td><td class="done">✅</td></tr>
+      <tr><td>Kannada translation caching</td><td>Second click is instant — no re-fetch from Gemini</td><td class="done">✅</td></tr>
+      <tr><td>Badge prefixes stay in English</td><td>[High], [Payment] etc. intentionally untranslated so JS filter logic still works</td><td class="done">✅</td></tr>
+      <tr><td>Financial pipe delimiters preserved</td><td>Translator instructed to keep <code>|</code> separators so card layout renders correctly</td><td class="done">✅</td></tr>
+      <tr><td>Nav labels switch language</td><td>All <code>.nav-label</code> spans with <code>data-en</code>/<code>data-kn</code> attributes</td><td class="done">✅</td></tr>
+      <tr><td>Page titles switch language</td><td><code>&lt;h2 data-en data-kn&gt;</code> — icons re-prepended after textContent wipe</td><td class="done">✅</td></tr>
+      <tr><td>New analysis resets to English</td><td><code>kannadaData = null</code> + <code>applyLanguageLabels('en')</code> on every new upload</td><td class="done">✅</td></tr>
+      <tr><td>Chatbot auto-detects Kannada input</td><td>Unicode regex → Gemini prompted to reply in Kannada with natural language</td><td class="done">✅</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!--  SECTION 7 — CHATBOT                                            -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<div class="page page-break">
+  <div class="section-header">
+    <div class="section-icon">💬</div>
+    <div>
+      <h2>Chatbot Features</h2>
+      <p>LegalLens AI Assistant — context-aware document Q&amp;A</p>
+    </div>
+  </div>
+
+  <table>
+    <thead>
+      <tr><th style="width:55%">Feature</th><th>Detail</th><th>✓</th></tr>
+    </thead>
+    <tbody>
+      <tr class="category-row"><td colspan="3">UI</td></tr>
+      <tr><td>Floating toggle button</td><td>Hidden until a document is loaded; slides in with animation</td><td class="done">✅</td></tr>
+      <tr><td>3-size resize button</td><td>Cycles Default (360px) → Large (500px) → XL (680px) → back</td><td class="done">✅</td></tr>
+      <tr><td>Close button</td><td>Removes <code>chat-open</code> class; window slides out</td><td class="done">✅</td></tr>
+      <tr><td>Animated typing indicator</td><td>3-dot bounce animation while Gemini is generating</td><td class="done">✅</td></tr>
+      <tr><td>Suggestion chips on first open</td><td>3 pre-set questions; clicking auto-fills and sends</td><td class="done">✅</td></tr>
+      <tr><td>Enter key to send</td><td>Shift+Enter for newline, plain Enter sends message</td><td class="done">✅</td></tr>
+
+      <tr class="category-row"><td colspan="3">Intelligence</td></tr>
+      <tr><td>Document grounding</td><td>First 30k chars of the uploaded PDF sent with every prompt</td><td class="done">✅</td></tr>
+      <tr><td>Conversation history</td><td>Last 10 turns (snapshot before sending) provides context</td><td class="done">✅</td></tr>
+      <tr><td>Bilingual auto-reply</td><td>Detects Kannada in question → Gemini replies in Kannada</td><td class="done">✅</td></tr>
+      <tr><td>General knowledge fallback</td><td>If answer not in doc, responds with general legal knowledge</td><td class="done">✅</td></tr>
+      <tr><td>Concise response guidelines</td><td>3–6 lines default; detailed only on explicit request</td><td class="done">✅</td></tr>
+      <tr><td>Safety filter graceful handling</td><td>Blocked responses return a friendly error, never a crash</td><td class="done">✅</td></tr>
+      <tr><td>Network error message</td><td>Friendly message shown if fetch fails</td><td class="done">✅</td></tr>
+      <tr><td>Disabled on "New Analysis"</td><td>History cleared, button hidden, inputs disabled on reset</td><td class="done">✅</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!--  SECTION 8 — HIGHLIGHTING SYSTEM                                -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<div class="page page-break">
+  <div class="section-header">
+    <div class="section-icon">✨</div>
+    <div>
+      <h2>Inline Highlighting System</h2>
+      <p>Three types of smart inline chips applied per section</p>
+    </div>
+  </div>
+
+  <table>
+    <thead>
+      <tr><th style="width:20%">Chip Type</th><th style="width:30%">Applied In</th><th>Keywords / Patterns</th><th>✓</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>.term-chip</code></td>
+        <td>Complex Terms page</td>
+        <td>All extracted complex legal terms, highlighted wherever they appear. Hover shows tooltip definition.</td>
+        <td class="done">✅</td>
+      </tr>
+      <tr>
+        <td><code>.risk-kw</code></td>
+        <td>Risks page</td>
+        <td>Insurance-specific keywords: waiting period, pre-existing, exclusion, co-pay, deductible, claim rejection, coverage cap, premium revision, cancellation, sub-limit, and more.</td>
+        <td class="done">✅</td>
+      </tr>
+      <tr>
+        <td><code>.fin-chip</code></td>
+        <td>Clauses page</td>
+        <td>Monetary amounts (₹, Rs., INR, $), percentages (e.g. 20%), and time periods (e.g. 30 days, 2 years).</td>
+        <td class="done">✅</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="intro-box" style="margin-top: 0;">
+    All three highlighters use a <strong>DOM TreeWalker</strong> to walk text nodes and replace matches with chip <code>&lt;span&gt;</code> elements — never double-wrapping badge spans, term-chips, or fin-chips. The term-chip regex is sorted longest-first to prevent partial overlaps.
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!--  SECTION 9 — BUG FIXES                                          -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<div class="page page-break">
+  <div class="section-header">
+    <div class="section-icon">🐛</div>
+    <div>
+      <h2>Bug Fixes</h2>
+      <p>Issues resolved during development</p>
+    </div>
+  </div>
+
+  <div class="no-break">
+    <div class="bug-card">
+      <h4>🔴 BUG — Chatbot Resize/Size Button Not Working</h4>
+      <p>
+        The <strong>resize button</strong> in the chatbot header appeared to do nothing when clicked from the default (small) size. The icon and title label never updated, and the chat window size never changed.
+        <br><br>
+        <strong>Root Cause:</strong> <code>classList.remove('')</code> — called with an empty string — throws a
+        <code>DOMException: The token provided must not be empty</code> in browsers.
+        <code>CHAT_SIZES[0].cls</code> is <code>''</code> (the default size has no CSS class), so every click
+        from the default state silently crashed the event handler before the icon or title could update.
+        The cycle from XL → Default was also broken on the final step.
+      </p>
+    </div>
+    <div class="bug-fix-card">
+      <h4>✅ FIX — Guard the classList.remove() call</h4>
+      <p>
+        Added an <code>if (CHAT_SIZES[chatSizeIdx].cls)</code> guard before the <code>remove()</code> call —
+        matching the identical guard already present on the <code>add()</code> call directly below it.
+        Now the function skips <code>classList.remove</code> when the current size has no CSS class,
+        and correctly cycles Default → Large → XL → Default with icon and title updating on every click.
+        <br><br>
+        <strong>File changed:</strong> <code>static/script.js</code> · line 1091
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!--  SECTION 10 — KNOWN ISSUES & FUTURE WORK                        -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<div class="page page-break">
+  <div class="section-header">
+    <div class="section-icon">⚠️</div>
+    <div>
+      <h2>Known Issues &amp; Future Work</h2>
+      <p>Outstanding technical debt and planned improvements</p>
+    </div>
+  </div>
+
+  <div class="issue-card">
+    <strong>📦 requirements.txt is Outdated</strong><br>
+    Lists <code>PyPDF2</code>, <code>transformers</code>, <code>torch</code>, and <code>reportlab</code> which are no longer used.
+    Actual runtime dependencies are: <code>fastapi</code>, <code>uvicorn</code>, <code>python-multipart</code>,
+    <code>pdfplumber</code>, <code>langchain-text-splitters</code>, <code>google-generativeai</code>, <code>matplotlib</code>.
+  </div>
+
+  <div class="issue-card">
+    <strong>🔄 Deprecated google.generativeai Package</strong><br>
+    The project uses <code>google.generativeai</code> which displays a FutureWarning at import time.
+    The migration target is <code>google.genai</code> (the new unified SDK). Pending migration.
+  </div>
+
+  <div class="issue-card">
+    <strong>🧪 test_prompt.py References Old Phi-3 Model</strong><br>
+    The file <code>test_prompt.py</code> in the project root still imports <code>llama_cpp</code> and references
+    the local Phi-3 GGUF model from the pre-Gemini era. Running it will fail. It should be updated or removed.
+  </div>
+
+  <div class="issue-card">
+    <strong>📋 Planned Features</strong><br>
+    Potential next steps: multi-document comparison, clause-level export to Word/DOCX,
+    user authentication, document history/storage, more language support beyond Kannada,
+    streaming chatbot responses for faster perceived performance.
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!--  FOOTER                                                          -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<div class="report-footer">
+  <strong>⚖️ LegalLens AI</strong> — Project Achievements Report<br>
+  Generated: June 2026 &nbsp;·&nbsp; AI Engine: Gemini 2.5 Flash &nbsp;·&nbsp; Stack: FastAPI + Vanilla JS<br>
+  <span style="opacity:0.6;font-size:0.78rem;">This document is an internal project summary. All features listed are implemented in the current codebase.</span>
+</div>
+
+<script>window.addEventListener('load', () => window.print());</script>
+</body>
+</html>

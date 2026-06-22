@@ -110,6 +110,12 @@
                 <button id="lang-kn-btn" class="btn lang-btn">ಕನ್ನಡ</button>
             </div>
 
+            <button class="btn nav-icon-btn hidden" id="download-btn" title="Download Report">
+                <i class="fa-solid fa-file-arrow-down"></i>
+            </button>
+            <button class="btn nav-icon-btn" id="dark-mode-btn" title="Toggle dark mode">
+                <i class="fa-solid fa-moon"></i>
+            </button>
             <button class="btn secondary-btn" id="new-analysis-btn">
                 <i class="fa-solid fa-rotate-right"></i>
                 <span class="nav-label" data-en="New" data-kn="ಹೊಸದು">New</span>
@@ -224,6 +230,9 @@
                     <i class="fa-solid fa-file-contract"></i>
                     Categorized Clauses
                 </h2>
+
+                <div id="clause-filter-container" style="margin-bottom:1.5rem;display:flex;gap:0.5rem;flex-wrap:wrap;"></div>
+
                 <div class="content-body">
                     <ul id="clauses-list" class="entity-list clauses-style"></ul>
                 </div>
@@ -350,9 +359,14 @@
                     <div class="chat-subtitle">Document Q&amp;A</div>
                 </div>
             </div>
-            <button id="chat-close-btn" class="chat-close-btn" title="Close">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
+            <div class="chat-header-actions">
+                <button id="chat-resize-btn" class="chat-resize-btn" title="Resize">
+                    <i class="fa-solid fa-expand"></i>
+                </button>
+                <button id="chat-close-btn" class="chat-close-btn" title="Close">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
         </div>
         <div id="chat-messages" class="chat-messages">
             <div class="chat-welcome-msg">
